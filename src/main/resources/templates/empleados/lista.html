@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Empleados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/empleados}">Taller II - Empleados</a>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-light btn-sm" th:href="@{/empleados/nuevo}">Nuevo empleado</a>
+            <a class="btn btn-success btn-sm" th:href="@{/empleados/reporte/pdf}">Descargar PDF</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h1 class="h4 mb-3">Listado de Empleados</h1>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre / Correo</th>
+                        <th>Cargo / Salario</th>
+                        <th>Departamento</th>
+                        <th>Perfil</th>
+                        <th>Proyectos</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="emp : ${empleados}">
+                        <td th:text="${emp.id}">1</td>
+                        <td>
+                            <strong th:text="${emp.nombre}">Nombre</strong><br>
+                            <small class="text-muted" th:text="${emp.correo}">correo</small>
+                        </td>
+                        <td>
+                            <span th:text="${emp.cargo}">Cargo</span><br>
+                            <small th:text="${'$' + #numbers.formatDecimal(emp.salario, 1, 2)}">$0.00</small>
+                        </td>
+                        <td th:text="${emp.departamento != null ? emp.departamento.nombre : 'Sin asignar'}">Depto</td>
+                        <td th:text="${emp.perfilProfesional != null ? emp.perfilProfesional.especialidad : 'Sin perfil'}">Perfil</td>
+                        <td>
+                            <span th:if="${#lists.isEmpty(emp.proyectos)}" class="text-muted">Ninguno</span>
+                            <span th:each="pr, st : ${emp.proyectos}">
+                                <span th:text="${pr.nombre}">Proyecto</span><span th:if="${!st.last}">, </span>
+                            </span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-warning" th:href="@{/empleados/editar/{id}(id=${emp.id})}">Editar</a>
+                            <a class="btn btn-sm btn-danger"
+                               th:href="@{/empleados/eliminar/{id}(id=${emp.id})}"
+                               onclick="return confirm('¿Eliminar este empleado?');">Eliminar</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
